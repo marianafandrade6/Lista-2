@@ -1,0 +1,331 @@
+#include <stdio.h>
+#include <math.h>
+#include <locale.h>
+
+// Protótipos
+void exercicio27(void);
+void exercicio28(void);
+void exercicio29(void);
+void exercicio30(void);
+void exercicio31(void);
+void exercicio32(void);
+void exercicio33(void);
+void exercicio34(void);
+void exercicio35(void);
+void exercicio36(void);
+void exercicio37(void);
+void exercicio38(void);
+void exercicio39(void);
+void exercicio40(void);
+void exercicio41(void);
+
+int main()
+{
+    int opcao;
+    setlocale(LC_ALL, "");
+
+    do {
+        printf("\n=== MENU PRINCIPAL - ATIVIDADE 2 ===\n");
+        printf("27 - Calculo da Diferenca entre Dois Numeros Inteiros\n");
+        printf("28 - Classificacao de Numero Positivo ou Negativo\n");
+        printf("29 - Calculo da Media e Verificacao de Aprovacao\n");
+        printf("30 - Calculo da Media com Exame\n");
+        printf("31 - Resolucao de Equacao de Segundo Grau\n");
+        printf("32 - Ordenacao de Tres Numeros Inteiros\n");
+        printf("33 - Valores Divisiveis por 2 e 3\n");
+        printf("34 - Valores Divisiveis por 2 ou 3\n");
+        printf("35 - Maior e Menor Valor\n");
+        printf("36 - Par ou Impar\n");
+        printf("37 - Verificacao de Faixa de Valor (1 a 9)\n");
+        printf("38 - Verificacao de Valor Menor ou Igual a 3\n");
+        printf("39 - Multiplo de 3 e 5\n");
+        printf("40 - Soma e Verificacao (>100)\n");
+        printf("41 - Multiplicacao e Verificacao (>30)\n");
+        printf("0  - Sair\n\n");
+
+        printf("Digite o numero do exercicio: ");
+        scanf("%d", &opcao);
+
+        switch(opcao) {
+            case 27:  exercicio27();  break;
+            case 28:  exercicio28();  break;
+            case 29:  exercicio29();  break;
+            case 30:  exercicio30();  break;
+            case 31:  exercicio31();  break;
+            case 32:  exercicio32();  break;
+            case 33:  exercicio33();  break;
+            case 34:  exercicio34();  break;
+            case 35:  exercicio35();  break;
+            case 36:  exercicio36();  break;
+            case 37:  exercicio37();  break;
+            case 38:  exercicio38();  break;
+            case 39:  exercicio39();  break;
+            case 40:  exercicio40();  break;
+            case 41:  exercicio41();  break;
+            case 0:
+                printf("\nPrograma encerrado! Ate logo!\n");
+                break;
+            default:
+                printf("\nOpcao invalida! Tente novamente.\n");
+        }
+    } while (opcao != 0);
+
+    return 0;
+}
+
+// ====================== EXERCÍCIO 27 ======================
+void exercicio27(void)
+{
+    int num1, num2, diferenca;
+    printf("\n--- Exercicio 27 ---\n");
+    printf("Digite o primeiro numero inteiro: ");
+    scanf("%d", &num1);
+    printf("Digite o segundo numero inteiro: ");
+    scanf("%d", &num2);
+
+    if (num1 > num2)
+        diferenca = num1 - num2;
+    else
+        diferenca = num2 - num1;
+
+    printf("A diferenca entre o maior e o menor valor e: %d\n", diferenca);
+}
+
+// ====================== EXERCÍCIO 28 ======================
+void exercicio28(void)
+{
+    int numero;
+    printf("\n--- Exercicio 28 ---\n");
+    printf("Digite um numero inteiro: ");
+    scanf("%d", &numero);
+
+    if (numero > 0)
+        printf("Positivo\n");
+    else if (numero < 0)
+        printf("Negativo\n");
+    else
+        printf("Neutro (Zero)\n");
+}
+
+void exercicio29(void)
+{
+    float n1, n2, n3, n4, media;
+    printf("\n--- Exercicio 29 ---\n");
+    printf("Digite as quatro notas bimestrais: ");
+    scanf("%f %f %f %f", &n1, &n2, &n3, &n4);
+
+    media = (n1 + n2 + n3 + n4) / 4.0;
+    printf("Media: %.2f, ", media);
+
+    if (media >= 5.0)
+        printf("Aprovado\n");
+    else
+        printf("Reprovado\n");
+}
+
+void exercicio30(void)
+{
+    float n1, n2, n3, n4, media, exame, mediaFinal;
+    printf("\n--- Exercicio 30 ---\n");
+    printf("Digite as quatro notas bimestrais: ");
+    scanf("%f %f %f %f", &n1, &n2, &n3, &n4);
+
+    media = (n1 + n2 + n3 + n4) / 4.0;
+
+    if (media > 7.0) {
+        printf("Media: %.2f, Aprovado\n", media);
+    }
+    else if (media >= 5.0) {
+        printf("Media: %.2f, Exame\n", media);
+        printf("Digite a nota do exame: ");
+        scanf("%f", &exame);
+        mediaFinal = (media + exame) / 2.0;
+
+        if (mediaFinal > 5.0)
+            printf("Media Final: %.2f, Aprovado em Exame\n", mediaFinal);
+        else
+            printf("Media Final: %.2f, Reprovado\n", mediaFinal);
+    }
+    else {
+        printf("Media: %.2f, Reprovado\n", media);
+    }
+}
+
+void exercicio31(void)
+{
+    float a, b, c, delta, x1, x2;
+    printf("\n--- Exercicio 31 ---\n");
+    printf("Digite os coeficientes a, b e c: ");
+    scanf("%f %f %f", &a, &b, &c);
+
+    if (a == 0) {
+        printf("Nao e uma equacao de segundo grau (a nao pode ser zero).\n");
+        return;
+    }
+
+    delta = b*b - 4*a*c;
+
+    if (delta > 0) {
+        x1 = (-b + sqrt(delta)) / (2*a);
+        x2 = (-b - sqrt(delta)) / (2*a);
+        printf("x1 = %.2f, x2 = %.2f\n", x1, x2);
+    }
+    else if (delta == 0) {
+        x1 = -b / (2*a);
+        printf("x1 = x2 = %.2f (raiz dupla)\n", x1);
+    }
+    else {
+        printf("Nao existem raizes reais\n");
+    }
+}
+
+void exercicio32(void)
+{
+    int n1, n2, n3, temp;
+    printf("\n--- Exercicio 32 ---\n");
+    printf("Digite tres numeros inteiros: ");
+    scanf("%d", &n1);
+    scanf("%d", &n2);
+    scanf("%d", &n3);
+
+
+    if (n1 > n2) { temp = n1; n1 = n2; n2 = temp; }
+    if (n1 > n3) { temp = n1; n1 = n3; n3 = temp; }
+    if (n2 > n3) { temp = n2; n2 = n3; n3 = temp; }
+
+    printf("Numeros em ordem crescente: %d, %d, %d\n", n1, n2, n3);
+}
+
+void exercicio33(void)
+{
+    int n1, n2, n3, n4;
+    printf("\n--- Exercicio 33 ---\n");
+    printf("Digite quatro numeros inteiros: ");
+    scanf("%d", &n1);
+    scanf("%d", &n2);
+    scanf("%d", &n3);
+    scanf("%d", &n4);
+
+
+    printf("Valores divisiveis por 2 e 3:\n");
+    if (n1 % 2 == 0 && n1 % 3 == 0) printf("%d\n", n1);
+    if (n2 % 2 == 0 && n2 % 3 == 0) printf("%d\n", n2);
+    if (n3 % 2 == 0 && n3 % 3 == 0) printf("%d\n", n3);
+    if (n4 % 2 == 0 && n4 % 3 == 0) printf("%d\n", n4);
+}
+
+void exercicio34(void)
+{
+    int n1, n2, n3, n4;
+    printf("\n--- Exercicio 34 ---\n");
+    printf("Digite quatro numeros inteiros: ");
+    scanf("%d", &n1);
+    scanf("%d", &n2);
+    scanf("%d", &n3);
+    scanf("%d", &n4);
+
+    printf("Valores divisiveis por 2 ou 3:\n");
+    if (n1 % 2 == 0 || n1 % 3 == 0) printf("%d\n", n1);
+    if (n2 % 2 == 0 || n2 % 3 == 0) printf("%d\n", n2);
+    if (n3 % 2 == 0 || n3 % 3 == 0) printf("%d\n", n3);
+    if (n4 % 2 == 0 || n4 % 3 == 0) printf("%d\n", n4);
+}
+
+void exercicio35(void)
+{
+    int n[5], maior, menor;
+    printf("\n--- Exercicio 35 ---\n");
+
+    for(int i = 0; i < 5; i++) {
+        printf("Digite o %dº numero: ", i + 1);
+        // Se o usuário digitar algo que não é número, esse if evita o travamento
+        if (scanf("%d", &n[i]) != 1) {
+            printf("Entrada invalida! Digite apenas numeros.\n");
+            while (getchar() != '\n'); // Limpa o erro do buffer
+            i--; // Tenta ler esse índice de novo
+            continue;
+        }
+    }
+
+    maior = menor = n[0];
+    for(int i = 1; i < 5; i++) {
+        if (n[i] > maior) maior = n[i];
+        if (n[i] < menor) menor = n[i];
+    }
+
+    printf("Maior valor: %d, Menor valor: %d\n", maior, menor);
+}
+
+void exercicio36(void)
+{
+    int num;
+    printf("\n--- Exercicio 36 ---\n");
+    printf("Digite um numero inteiro: ");
+    scanf("%d", &num);
+    if (num % 2 == 0)
+        printf("Par\n");
+    else
+        printf("Impar\n");
+}
+
+void exercicio37(void)
+{
+    int valor;
+    printf("\n--- Exercicio 37 ---\n");
+    printf("Digite um valor inteiro: ");
+    scanf("%d", &valor);
+
+    if (valor >= 1 && valor <= 9)
+        printf("Valor esta na faixa permitida\n");
+    else
+        printf("Valor nao esta na faixa permitida\n");
+}
+
+void exercicio38(void)
+{
+    int valor;
+    printf("\n--- Exercicio 38 ---\n");
+    printf("Digite um valor inteiro: ");
+    scanf("%d", &valor);
+
+    if (valor <= 3)
+        printf("%d\n", valor);
+    // Não imprime nada se valor > 3 (conforme enunciado)
+}
+
+void exercicio39(void)
+{
+    int num;
+    printf("\n--- Exercicio 39 ---\n");
+    printf("Digite um numero inteiro: ");
+    scanf("%d", &num);
+
+    if (num % 3 == 0 && num % 5 == 0)
+        printf("%d\n", num);
+}
+
+void exercicio40(void)
+{
+    int v1, v2, v3, soma;
+    printf("\n--- Exercicio 40 ---\n");
+    printf("Digite tres valores inteiros: ");
+    scanf("%d", &v1);
+    scanf("%d", &v2);
+    scanf("%d", &v3);
+
+
+    soma = v1 + v2 + v3;
+    if (soma > 100)
+        printf("%d\n", soma);
+}
+void exercicio41(void)
+{
+    int num, resultado;
+    printf("\n--- Exercicio 41 ---\n");
+    printf("Digite um numero inteiro: ");
+    scanf("%d", &num);
+
+    resultado = num * 2;
+    if (resultado > 30)
+        printf("%d\n", resultado);
+}
